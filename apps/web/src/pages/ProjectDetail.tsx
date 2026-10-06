@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, ExternalLink, Lock } from 'lucide-react';
+import { ArrowLeft, Check, ExternalLink, Github, Lock } from 'lucide-react';
 import { Fragment } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useProject } from '../api/queries';
@@ -42,15 +42,33 @@ export function ProjectDetail() {
             </div>
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">{p.title}</h1>
             <p className="mt-4 text-xl text-slate-600 dark:text-slate-400">{p.tagline}</p>
-            {p.liveUrl && (
-              <a
-                href={p.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
-              >
-                Visit live site <ExternalLink size={16} />
-              </a>
+            {(p.liveUrl || !p.isPrivate) && (
+              <div className="mt-6 flex flex-wrap gap-3">
+                {p.liveUrl && (
+                  <a
+                    href={p.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
+                  >
+                    Visit live site <ExternalLink size={16} />
+                  </a>
+                )}
+                {!p.isPrivate && (
+                  <a
+                    href={p.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold ${
+                      p.liveUrl
+                        ? 'border border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:text-slate-200 dark:hover:bg-white/5'
+                        : 'bg-indigo-600 text-white hover:bg-indigo-500 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400'
+                    }`}
+                  >
+                    <Github size={16} /> View on GitHub
+                  </a>
+                )}
+              </div>
             )}
           </Reveal>
 

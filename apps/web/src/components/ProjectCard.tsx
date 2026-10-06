@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink, Lock } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Lock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../api/types';
 import { ProjectMedia } from './ProjectMedia';
@@ -45,8 +45,13 @@ export function ProjectCard({ project, onPlay }: { project: Project; onPlay: (p:
               <Lock size={12} /> Private repo
             </span>
           ) : (
-            <a href={project.repoUrl} target="_blank" rel="noreferrer" className="text-xs text-slate-500 hover:text-slate-300">
-              Source
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+            >
+              <Github size={14} /> GitHub
             </a>
           )}
         </div>
