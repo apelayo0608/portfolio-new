@@ -1,0 +1,75 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Profile {
+  id        Int          @id @default(1)
+  name      String
+  title     String
+  headline  String
+  yearsExperience Int @default(0)
+  bio       String[]
+  location  String
+  email     String
+  resumeUrl String
+  avatarUrl String
+  socials   SocialLink[]
+  updatedAt DateTime     @updatedAt
+}
+
+model SocialLink {
+  id        Int     @id @default(autoincrement())
+  label     String
+  url       String
+  sortOrder Int
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  profileId Int
+}
+
+model Project {
+  id           Int      @id @default(autoincrement())
+  slug         String   @unique
+  title        String
+  tagline      String
+  category     String
+  problem      String
+  description  String
+  highlights   String[]
+  techStack    String[]
+  architecture String[]
+  repoUrl      String
+  isPrivate    Boolean  @default(true)
+  videoUrl     String
+  posterUrl    String
+  accent       String
+  featured     Boolean  @default(false)
+  sortOrder    Int
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([sortOrder])
+}
+
+model Skill {
+  id          Int    @id @default(autoincrement())
+  name        String @unique
+  category    String
+  proficiency Int
+  sortOrder   Int
+}
+
+model Experience {
+  id        Int      @id @default(autoincrement())
+  role      String
+  company   String
+  start     String
+  end       String
+  bullets   String[]
+  sortOrder Int
+}
