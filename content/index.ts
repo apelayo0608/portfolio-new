@@ -13,6 +13,7 @@ export type ProjectContent = {
   techStack: string[];
   architecture: string[]; // top-to-bottom layers for the architecture diagram
   repoUrl: string;
+  liveUrl: string; // public URL of the running app
   isPrivate: boolean;
   featured: boolean;
   accent: string; // brand color used in cards and videos
@@ -123,6 +124,7 @@ export const projects: ProjectContent[] = [
     techStack: ['React', 'Vite', 'TypeScript', 'Tailwind', 'Zustand', 'TanStack Query', 'Express', 'PostgreSQL', 'Zod', 'Argon2id', 'Docker', 'GitHub Actions'],
     architecture: ['React + Vite + Tailwind', 'Express API · Auth · RBAC · Audit · Encryption', 'PostgreSQL (ciphertext only)'],
     repoUrl: 'https://github.com/apelayo0608/env-saver',
+    liveUrl: 'https://env.apelayo0608.online',
     isPrivate: true,
     featured: true,
     accent: '#22d3ee',
@@ -145,6 +147,7 @@ export const projects: ProjectContent[] = [
     techStack: ['React', 'Vite', 'TypeScript', 'Tailwind', 'TanStack Query', 'Zustand', 'Express', 'Prisma', 'PostgreSQL', 'Playwright', 'Docker'],
     architecture: ['React PWA (Vite + Tailwind)', 'Express + Prisma API · Sessions · Import parser', 'PostgreSQL'],
     repoUrl: 'https://github.com/apelayo0608/bills-tracker',
+    liveUrl: 'https://bills.apelayo0608.online',
     isPrivate: true,
     featured: true,
     accent: '#34d399',
@@ -167,6 +170,7 @@ export const projects: ProjectContent[] = [
     techStack: ['React', 'Vite', 'TypeScript', 'Python', 'FastAPI', 'OpenCV', 'FFmpeg', 'Edge TTS', 'Redis', 'Ollama', 'n8n', 'Docker'],
     architecture: ['React timeline editor', 'FastAPI · Auth · Uploads · Vision AI', 'Redis worker · OpenCV · Edge TTS · FFmpeg'],
     repoUrl: 'https://github.com/apelayo0608/video-generation',
+    liveUrl: 'https://video-editor.apelayo0608.online',
     isPrivate: true,
     featured: true,
     accent: '#facc15',
@@ -189,6 +193,7 @@ export const projects: ProjectContent[] = [
     techStack: ['React', 'Vite', 'JavaScript', 'PHP', 'MySQL', 'Python', 'Google Drive API'],
     architecture: ['React + Vite SPA', 'PHP REST API · OTP auth · Activity logs', 'MySQL · Google Drive backups'],
     repoUrl: 'https://github.com/admin-spark/sparklms',
+    liveUrl: 'https://spark.fitacademy.ph',
     isPrivate: true,
     featured: false,
     accent: '#f97316',
@@ -211,6 +216,7 @@ export const projects: ProjectContent[] = [
     techStack: ['React 18', 'TypeScript', 'TanStack Query', 'Zustand', 'Tailwind', 'PHP 8', 'MySQL', 'JWT', 'TOTP'],
     architecture: ['React 18 SPA · role-aware shell', 'PHP 8 REST · Controller → Service → Repository', 'MySQL (normalized schema)'],
     repoUrl: 'https://github.com/admin-spark/fit-monitorint-react',
+    liveUrl: 'https://v2.monitoring.fitacademy.ph',
     isPrivate: true,
     featured: false,
     accent: '#a78bfa',
@@ -233,6 +239,7 @@ export const projects: ProjectContent[] = [
     techStack: ['React', 'Vite', 'Tailwind', 'TanStack Query', 'Zustand', 'Express', 'MySQL 8', 'JWT', 'AES-256-GCM', 'nginx', 'Docker'],
     architecture: ['React + Vite SPA', 'nginx (CSP) → Express API · JWT · Encryption', 'MySQL 8 (immutable logs)'],
     repoUrl: 'https://github.com/admin-spark/LEADS',
+    liveUrl: 'https://leads.fitacademy.ph',
     isPrivate: true,
     featured: false,
     accent: '#f472b6',

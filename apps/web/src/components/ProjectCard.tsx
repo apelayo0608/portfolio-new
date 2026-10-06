@@ -1,4 +1,4 @@
-import { ArrowUpRight, Lock } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Lock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Project } from '../api/types';
 import { ProjectMedia } from './ProjectMedia';
@@ -22,12 +22,24 @@ export function ProjectCard({ project, onPlay }: { project: Project; onPlay: (p:
           {project.techStack.length > 5 && <TechBadge>+{project.techStack.length - 5}</TechBadge>}
         </div>
         <div className="mt-auto flex items-center justify-between pt-6">
-          <Link
-            to={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-500 dark:text-cyan-400 dark:hover:text-cyan-300"
-          >
-            Case study <ArrowUpRight size={16} />
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              to={`/projects/${project.slug}`}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-500 dark:text-cyan-400 dark:hover:text-cyan-300"
+            >
+              Case study <ArrowUpRight size={16} />
+            </Link>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+              >
+                Live site <ExternalLink size={14} />
+              </a>
+            )}
+          </div>
           {project.isPrivate ? (
             <span className="inline-flex items-center gap-1 text-xs text-slate-500" title="Private repository. Code walkthrough available on request">
               <Lock size={12} /> Private repo

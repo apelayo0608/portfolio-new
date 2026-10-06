@@ -44,6 +44,7 @@ model Project {
   techStack    String[]
   architecture String[]
   repoUrl      String
+  liveUrl      String   @default("")
   isPrivate    Boolean  @default(true)
   videoUrl     String
   posterUrl    String

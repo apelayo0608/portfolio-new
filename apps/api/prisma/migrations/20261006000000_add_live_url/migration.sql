@@ -1,0 +1,1 @@
+ALTER TABLE "Project" ADD COLUMN "liveUrl" TEXT NOT NULL DEFAULT '';

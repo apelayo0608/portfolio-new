@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, Lock } from 'lucide-react';
+import { ArrowLeft, Check, ExternalLink, Lock } from 'lucide-react';
 import { Fragment } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useProject } from '../api/queries';
@@ -42,6 +42,16 @@ export function ProjectDetail() {
             </div>
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">{p.title}</h1>
             <p className="mt-4 text-xl text-slate-600 dark:text-slate-400">{p.tagline}</p>
+            {p.liveUrl && (
+              <a
+                href={p.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
+              >
+                Visit live site <ExternalLink size={16} />
+              </a>
+            )}
           </Reveal>
 
           <Reveal delay={0.1} className="mt-10">

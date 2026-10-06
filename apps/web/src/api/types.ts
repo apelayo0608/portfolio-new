@@ -25,6 +25,7 @@ export type Project = {
   techStack: string[];
   architecture: string[];
   repoUrl: string;
+  liveUrl: string;
   isPrivate: boolean;
   videoUrl: string;
   posterUrl: string;
