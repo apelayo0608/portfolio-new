@@ -18,6 +18,26 @@ docker compose up --build
 
 Open http://localhost:8080. On start, the API runs migrations and then syncs the database from `content/index.ts`.
 
+## Production on Ubuntu
+
+Install [Docker Engine](https://docs.docker.com/engine/install/ubuntu/) and the Compose plugin, then clone the repo on the server:
+
+```bash
+git clone https://github.com/apelayo0608/portfolio-new.git
+cd portfolio-new
+cp .env.example .env
+```
+
+Set a strong `POSTGRES_PASSWORD` in `.env`. Set `WEB_PORT=80` when this machine should serve the site on port 80. Compose builds the production images (nginx for the site, Node for the API) and starts them:
+
+```bash
+docker compose up -d --build --wait
+```
+
+Open `http://<server>:${WEB_PORT}`. On start, the API runs migrations and loads `content/index.ts`. Postgres is bound to `127.0.0.1:5432` only. Containers restart after a reboot.
+
+To update: `git pull`, then `docker compose up -d --build --wait`. `.env` stays on the server; git does not overwrite it.
+
 ## Local development
 
 Requires Node 22+ and Docker (for Postgres).
