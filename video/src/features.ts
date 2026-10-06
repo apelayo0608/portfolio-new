@@ -1,4 +1,5 @@
 import { billsTrackerFeatures } from './mocks/bills-tracker';
+import { fullstackOrchestratorFeatures } from './mocks/fullstack-orchestrator';
 import { monitoringPortalFeatures } from './mocks/monitoring-portal';
 import { secureSaverFeatures } from './mocks/secure-saver';
 import { sparkLmsFeatures } from './mocks/sparklms';
@@ -14,4 +15,5 @@ export const featuresBySlug: Record<string, Feature[]> = {
   sparklms: sparkLmsFeatures,
   'monitoring-portal': monitoringPortalFeatures,
   'universe-ai': universeAiFeatures,
+  'fullstack-orchestrator': fullstackOrchestratorFeatures,
 };
