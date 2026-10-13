@@ -38,6 +38,10 @@ Open `http://<server>:${WEB_PORT}`. On start, the API runs migrations and loads 
 
 To update: `git pull`, then `docker compose up -d --build --wait`. `.env` stays on the server; git does not overwrite it.
 
+The web build prerenders the homepage and every project from `content/index.ts`, including social metadata, canonical URLs and a sitemap. Rebuild the web image when changing content; seeding the API alone does not update crawler-visible HTML. Unknown URLs return a real 404 with a rendered error page. `/favicon.ico` redirects to the SVG icon.
+
+nginx redirects `www.adrianpelayo.com` to `https://adrianpelayo.com` and sends CSP, Permissions-Policy and the existing security headers on pages and assets. The TLS proxy must preserve the original Host and set `X-Forwarded-Proto: https` for HTTPS requests to enable the one-year HSTS header. HSTS deliberately applies only to this host. Keep the existing HTTP-to-HTTPS redirect at the edge. If Cloudflare injects scripts (for example Rocket Loader or Web Analytics), disable injection or explicitly allow the necessary script and connection origins in the CSP.
+
 ## Local development
 
 Requires Node 22+ and Docker (for Postgres).

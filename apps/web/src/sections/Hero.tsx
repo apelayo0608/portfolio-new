@@ -16,7 +16,7 @@ function RotatingRole() {
     <span className="mt-3 block min-h-[2.5em] text-3xl sm:min-h-[1.3em] sm:text-5xl lg:text-6xl">
       <motion.span
         key={roles[i]}
-        initial={{ y: 16, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.4 }}
         className="text-gradient inline-block pb-1"
@@ -31,7 +31,7 @@ export function Hero({ profile }: { profile?: Profile }) {
   const github = profile?.socials.find((s) => s.label === 'GitHub');
   return (
     <section className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-4 pt-24 sm:px-6">
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+      <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
         <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-600 dark:text-emerald-400">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -73,7 +73,7 @@ export function Hero({ profile }: { profile?: Profile }) {
       </motion.div>
 
       <motion.dl
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
         className="mt-14 grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-4"

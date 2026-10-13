@@ -39,7 +39,7 @@ export function ProjectMedia({ project, onPlay }: { project: Project; onPlay: ()
       {posterOk && (
         <img
           src={project.posterUrl}
-          alt=""
+          alt={`${project.title} demo preview: ${project.tagline}`}
           loading="lazy"
           onError={() => setPosterOk(false)}
           className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"

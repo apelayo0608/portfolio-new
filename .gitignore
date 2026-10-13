@@ -4,3 +4,4 @@ dist
 *.log
 video/out
 .DS_Store
+apps/web/dist-server/
