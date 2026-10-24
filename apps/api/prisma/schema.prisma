@@ -45,6 +45,7 @@ model Project {
   architecture String[]
   repoUrl      String
   liveUrl      String   @default("")
+  walkthroughUrl String @default("")
   isPrivate    Boolean  @default(true)
   videoUrl     String
   posterUrl    String

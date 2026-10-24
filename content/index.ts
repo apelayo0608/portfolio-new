@@ -14,6 +14,7 @@ export type ProjectContent = {
   architecture: string[]; // top-to-bottom layers for the architecture diagram
   repoUrl: string;
   liveUrl: string; // public URL of the running app
+  walkthroughUrl: string; // optional long-form screen recording shown in the case study
   isPrivate: boolean;
   featured: boolean;
   accent: string; // brand color used in cards and videos
@@ -127,6 +128,7 @@ export const projects: ProjectContent[] = [
     architecture: ['React + Vite + Tailwind', 'Express API · Auth · RBAC · Audit · Encryption', 'PostgreSQL (ciphertext only)'],
     repoUrl: 'https://github.com/apelayo0608/env-saver',
     liveUrl: 'https://env.apelayo0608.online',
+    walkthroughUrl: '',
     isPrivate: true,
     featured: true,
     accent: '#22d3ee',
@@ -150,6 +152,7 @@ export const projects: ProjectContent[] = [
     architecture: ['React PWA (Vite + Tailwind)', 'Express + Prisma API · Sessions · Import parser', 'PostgreSQL'],
     repoUrl: 'https://github.com/apelayo0608/bills-tracker',
     liveUrl: 'https://bills.apelayo0608.online',
+    walkthroughUrl: '',
     isPrivate: true,
     featured: true,
     accent: '#34d399',
@@ -173,6 +176,7 @@ export const projects: ProjectContent[] = [
     architecture: ['React timeline editor', 'FastAPI · Auth · Uploads · Vision AI', 'Redis worker · OpenCV · Edge TTS · FFmpeg'],
     repoUrl: 'https://github.com/apelayo0608/video-generation',
     liveUrl: 'https://video-editor.apelayo0608.online',
+    walkthroughUrl: '',
     isPrivate: true,
     featured: true,
     accent: '#facc15',
@@ -196,6 +200,7 @@ export const projects: ProjectContent[] = [
     architecture: ['React + Vite SPA', 'PHP REST API · OTP auth · Activity logs', 'MySQL · Google Drive backups'],
     repoUrl: 'https://github.com/admin-spark/sparklms',
     liveUrl: 'https://spark.fitacademy.ph',
+    walkthroughUrl: '',
     isPrivate: true,
     featured: false,
     accent: '#f97316',
@@ -219,6 +224,7 @@ export const projects: ProjectContent[] = [
     architecture: ['React 18 SPA · role-aware shell', 'PHP 8 REST · Controller → Service → Repository', 'MySQL (normalized schema)'],
     repoUrl: 'https://github.com/admin-spark/fit-monitorint-react',
     liveUrl: 'https://v2.monitoring.fitacademy.ph',
+    walkthroughUrl: '',
     isPrivate: true,
     featured: false,
     accent: '#a78bfa',
@@ -242,6 +248,7 @@ export const projects: ProjectContent[] = [
     architecture: ['React + Vite SPA', 'nginx (CSP) → Express API · JWT · Encryption', 'MySQL 8 (immutable logs)'],
     repoUrl: 'https://github.com/admin-spark/LEADS',
     liveUrl: 'https://leads.fitacademy.ph',
+    walkthroughUrl: '',
     isPrivate: true,
     featured: false,
     accent: '#f472b6',
@@ -266,6 +273,7 @@ export const projects: ProjectContent[] = [
     architecture: ['Orchestrator (Opus / GPT) · plan, brief, triage, verify', 'Developer: DeepSeek via OpenCode → Reviewer: other vendor, read-only', 'Your repo + .orchestrator/ (plan, tasks, reviews, logs)'],
     repoUrl: 'https://github.com/apelayo0608/fullstack-orchestrator',
     liveUrl: '',
+    walkthroughUrl: '',
     isPrivate: false,
     featured: true,
     accent: '#818cf8',
@@ -290,6 +298,7 @@ export const projects: ProjectContent[] = [
     architecture: ['React staff app + customer booking portal', 'Express API · PetOps AI tools · Worker (outbox → BullMQ)', 'PostgreSQL (RLS) · Redis'],
     repoUrl: 'https://github.com/apelayo0608/pet-grooming',
     liveUrl: 'https://petops.adrianpelayo.com',
+    walkthroughUrl: '/videos/petops-walkthrough.mp4',
     isPrivate: true,
     featured: true,
     accent: '#2dd4bf',

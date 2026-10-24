@@ -26,6 +26,7 @@ export type Project = {
   architecture: string[];
   repoUrl: string;
   liveUrl: string;
+  walkthroughUrl: string;
   isPrivate: boolean;
   videoUrl: string;
   posterUrl: string;

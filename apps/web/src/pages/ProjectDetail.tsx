@@ -139,6 +139,21 @@ export function ProjectDetail() {
               </Reveal>
             </aside>
           </div>
+
+          {p.walkthroughUrl && (
+            <Reveal className="mt-14">
+              <h2 className="mb-4 font-mono text-sm font-semibold uppercase tracking-wider text-indigo-500 dark:text-cyan-400">
+                Full walkthrough
+              </h2>
+              <video
+                src={p.walkthroughUrl}
+                controls
+                playsInline
+                preload="metadata"
+                className="aspect-video w-full rounded-2xl bg-black shadow-2xl ring-1 ring-slate-200 dark:ring-white/10"
+              />
+            </Reveal>
+          )}
         </>
       )}
     </article>

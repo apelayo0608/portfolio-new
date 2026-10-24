@@ -1,0 +1,1 @@
+ALTER TABLE "Project" ADD COLUMN "walkthroughUrl" TEXT NOT NULL DEFAULT '';
