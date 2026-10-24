@@ -270,4 +270,28 @@ export const projects: ProjectContent[] = [
     featured: true,
     accent: '#818cf8',
   },
+  {
+    slug: 'petops',
+    title: 'PetOps',
+    tagline: 'AI-powered operations platform for pet grooming businesses',
+    category: 'AI',
+    problem: 'Grooming shops juggle bookings, grooming status, billing and customer messages across paper, chat apps and spreadsheets.',
+    description:
+      'PetOps is a multi-tenant SaaS that runs a pet grooming business end to end: customers and pets, staff schedules, overlap-proof appointments, a grooming board, billing with PH VAT, a customer booking portal, multi-channel messaging and automations. PetOps AI answers questions from live data with tables and charts, and proposes bookings, moves and reminders that run only after you confirm.',
+    highlights: [
+      'Shared-schema multi-tenancy with PostgreSQL row-level security and IDOR tests in CI',
+      'Overlap-proof booking via database exclusion constraints, optimistic concurrency and idempotency keys',
+      'PetOps AI calls the same use cases as the API under the user\'s permissions; consequential actions need confirmation',
+      'Messaging over Email, Telegram and WhatsApp Cloud API through a transactional outbox and BullMQ',
+      'Runs on Claude or any OpenAI-compatible model (OpenRouter, Ollama, …), plus n8n webhooks and API keys',
+      'Clean Architecture modular monolith, enforced by lint boundaries and architecture tests',
+    ],
+    techStack: ['React', 'Vite', 'TypeScript', 'TanStack Query', 'Zustand', 'Tailwind', 'Express', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Claude API', 'Docker'],
+    architecture: ['React staff app + customer booking portal', 'Express API · PetOps AI tools · Worker (outbox → BullMQ)', 'PostgreSQL (RLS) · Redis'],
+    repoUrl: 'https://github.com/apelayo0608/pet-grooming',
+    liveUrl: 'https://petops.adrianpelayo.com',
+    isPrivate: true,
+    featured: true,
+    accent: '#2dd4bf',
+  },
 ];
