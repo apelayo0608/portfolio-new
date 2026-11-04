@@ -110,6 +110,31 @@ export const experience = [
 
 export const projects: ProjectContent[] = [
   {
+    slug: 'greenwoods',
+    title: 'Greenwoods HOA',
+    tagline: 'Subdivision management with resident, admin and gate portals plus built-in AI',
+    category: 'Enterprise',
+    problem: 'An HOA needs one place to manage residents, lots, dues, visitor access and community requests while keeping household information private.',
+    description:
+      'Greenwoods HOA brings a public community website and role-based portals together for Greenwoods in Dasmariñas, Cavite. Residents can view their lots and dues, register visitors, book amenities and submit requests. Administrators manage community operations, while built-in AI answers public questions, helps residents with their own information and lets officers query operational data.',
+    highlights: [
+      'Public community website with announcements, projects, amenities and an AI information assistant',
+      'Resident portal for lot and household information, dues, documents and support requests',
+      'QR visitor passes, gate workflows and amenity booking',
+      'Admin tools for residents, lots, dues, payments, expenses and reports',
+      'AI-assisted request triage and read-only operational queries, with officers making the decisions',
+      'Mandatory email MFA, server-side sessions and AES-256-GCM encryption for personal data',
+    ],
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind', 'TanStack Query', 'Zustand', 'Express', 'PostgreSQL', 'Claude API', 'AES-256-GCM', 'Docker'],
+    architecture: ['Next.js public site · Resident, admin and gate portals', 'Express API · MFA · Role-based access · AI tools', 'PostgreSQL · Encrypted personal data'],
+    repoUrl: '',
+    liveUrl: 'https://greenwoods.adrianpelayo.com',
+    walkthroughUrl: '/videos/greenwoods-walkthrough.mp4',
+    isPrivate: true,
+    featured: true,
+    accent: '#15803d',
+  },
+  {
     slug: 'secure-saver',
     title: 'Secure Saver',
     tagline: 'An encrypted vault for env files, passwords and API keys',
