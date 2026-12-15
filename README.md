@@ -65,7 +65,7 @@ Each video is a ~42s, 1080p animation: title, problem, four feature scenes with 
 ```bash
 npm run video:studio                          # preview and tweak in Remotion Studio
 npm run video:render                          # render all six → apps/web/public/videos
-npm run video:render -- secure-saver sparklms # render specific ones
+npm run video:render -- secure-saver greenwoods # render specific ones
 ```
 
 Mock screens live in `video/src/mocks/<slug>.tsx`, and the shared scenes in `video/src/scenes.tsx`.

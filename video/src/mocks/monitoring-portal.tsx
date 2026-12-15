@@ -8,7 +8,7 @@ function Contracts({ accent }: { accent: string }) {
   const frame = useCurrentFrame();
   const st = (s: string) => <Badge color={{ Active: C.green, Pending: C.amber, Expiring: C.red, Draft: C.muted }[s] ?? C.muted}>{s}</Badge>;
   return (
-    <Shell accent={accent} appName="FIT Monitor" nav={nav} active={2} title="Contracts" actions={<Button accent={accent}>+ New contract</Button>}>
+    <Shell accent={accent} appName="Monitoring" nav={nav} active={2} title="Contracts" actions={<Button accent={accent}>+ New contract</Button>}>
       <div style={{ ...slideUp(frame, 4), display: 'flex', gap: 10, marginBottom: 16 }}>
         {['All 248', 'Active 196', 'Pending 21', 'Expiring 9'].map((t, i) => (
           <Badge key={t} color={i === 0 ? accent : C.muted}>
@@ -39,7 +39,7 @@ function Approvals({ accent }: { accent: string }) {
   const at = [0, 40, 85, 125];
   return (
     <>
-      <Shell accent={accent} appName="FIT Monitor" nav={nav} active={3} title="Approval · LKC-2026-008">
+      <Shell accent={accent} appName="Monitoring" nav={nav} active={3} title="Approval · LKC-2026-008">
         <Card style={{ padding: 30 }}>
           <div style={{ display: 'flex', alignItems: 'center' }}>
             {steps.map((s, i) => {
@@ -114,7 +114,7 @@ function Billing({ accent }: { accent: string }) {
   const g = interpolate(frame, [26, 80], [0, 1], clamp);
   const months = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
   return (
-    <Shell accent={accent} appName="FIT Monitor" nav={nav} active={4} title="Billing & collections">
+    <Shell accent={accent} appName="Monitoring" nav={nav} active={4} title="Billing & collections">
       <div style={{ display: 'flex', gap: 16, marginBottom: 18 }}>
         <Stat label="Billed (YTD)" value={peso(countUp(frame, 6, 50, 18420000))} />
         <Stat label="Collected" value={peso(countUp(frame, 10, 54, 16205000))} color={C.green} />
@@ -183,7 +183,7 @@ function Mfa({ accent }: { accent: string }) {
       </Card>
       <Card style={{ ...slideUp(frame, 16), width: 300, padding: 30, textAlign: 'center', borderRadius: 30 }}>
         <div style={{ fontSize: 16, color: C.muted }}>Authenticator</div>
-        <div style={{ fontSize: 17, color: C.text, marginTop: 6, fontWeight: 600 }}>FIT Monitor</div>
+        <div style={{ fontSize: 17, color: C.text, marginTop: 6, fontWeight: 600 }}>Monitoring</div>
         <div style={{ fontFamily: mono, fontSize: 44, fontWeight: 700, color: accent, margin: '18px 0' }}>{code}</div>
         <svg width="70" height="70" viewBox="0 0 36 36">
           <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="4" />

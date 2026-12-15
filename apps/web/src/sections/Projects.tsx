@@ -1,54 +1,61 @@
-import { useCallback, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useProjects } from '../api/queries';
 import type { Project } from '../api/types';
 import { ProjectCard } from '../components/ProjectCard';
-import { ErrorState, Reveal, Section, SectionHeading, Skeleton } from '../components/ui';
-import { VideoModal } from '../components/VideoModal';
+
+const selectedSlugs = ['petops', 'greenwoods'];
+const lineSlugs = ['sparklms', 'universe-ai'];
+const lineCopy: Record<string, string> = {
+  sparklms: 'Enrolment, course management and progress tracking for universities across the Philippines.',
+  'universe-ai': 'A sales platform that replaced spreadsheets for teams tracking thousands of schools.',
+};
 
 export function Projects() {
   const { data, isLoading, isError } = useProjects();
-  const [filter, setFilter] = useState('All');
-  const [playing, setPlaying] = useState<Project | null>(null);
-  const close = useCallback(() => setPlaying(null), []);
-
-  const categories = useMemo(() => ['All', ...new Set((data ?? []).map((p) => p.category))], [data]);
-  const visible = (data ?? []).filter((p) => filter === 'All' || p.category === filter);
+  const projects = data ?? [];
+  const bySlug = new Map(projects.map((p) => [p.slug, p]));
+  const selected = selectedSlugs.map((slug) => bySlug.get(slug)).filter((p): p is Project => Boolean(p));
+  const lines = lineSlugs.map((slug) => bySlug.get(slug)).filter((p): p is Project => Boolean(p));
+  const mainSlugs = new Set([...selectedSlugs, ...lineSlugs]);
+  const more = projects.filter((p) => !mainSlugs.has(p.slug));
 
   return (
-    <Section id="projects">
-      <SectionHeading
-        eyebrow="// projects"
-        title="Selected work"
-        subtitle="Each project has a short demo video. Hover a card to preview it, or click to watch."
-      />
-      <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
-        {categories.map((c) => (
-          <button
-            key={c}
-            type="button"
-            role="tab"
-            aria-selected={filter === c}
-            onClick={() => setFilter(c)}
-            className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
-              filter === c
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-ink-950'
-                : 'text-slate-600 hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-white/10'
-            }`}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-      {isError && <ErrorState />}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {isLoading && Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-[440px]" />)}
-        {visible.map((p, i) => (
-          <Reveal key={p.slug} delay={(i % 3) * 0.08}>
-            <ProjectCard project={p} onPlay={setPlaying} />
-          </Reveal>
-        ))}
-      </div>
-      <VideoModal project={playing} onClose={close} />
-    </Section>
+    <section id="work" className="section" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+      {isError && <p className="status">Could not load projects. Please try again.</p>}
+      {isLoading && <p className="status">Loading projects…</p>}
+      {selected.length > 0 && (
+        <div className="grid">
+          {selected.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
+        </div>
+      )}
+      {lines.length > 0 && (
+        <div className="lines">
+          {lines.map((p) => (
+            <Link key={p.slug} to={`/projects/${p.slug}`} className="line line-link">
+              <h3>
+                {p.title} <span aria-hidden="true">↗</span>
+              </h3>
+              <p>{lineCopy[p.slug] ?? p.tagline}</p>
+            </Link>
+          ))}
+        </div>
+      )}
+      {more.length > 0 && (
+        <details className="more-projects">
+          <summary>More projects</summary>
+          {more.map((p) => (
+            <Link key={p.slug} to={`/projects/${p.slug}`} className="line line-link">
+              <h3>
+                {p.title} <span aria-hidden="true">↗</span>
+              </h3>
+              <p>{p.tagline}</p>
+            </Link>
+          ))}
+        </details>
+      )}
+    </section>
   );
 }

@@ -21,19 +21,19 @@ export type ProjectContent = {
 };
 
 export const profile = {
-  name: 'Adrian Pelayo', // TODO: confirm full name
-  title: 'Senior Full-Stack & Mobile Engineer · AI-Augmented Development',
-  yearsExperience: 15,
+  name: 'Adrian Pelayo',
+  title: 'Senior Software Developer',
+  yearsExperience: 18,
   headline:
-    '15+ years of building web and mobile apps by hand. Now I lead AI coding agents to ship secure, production-ready software faster, without cutting corners.',
+    'Senior Software Developer for web, mobile and automation. 18 years building and running software, including LMS for 12,000+ university users.',
   bio: [
-    'I have been writing software professionally for more than 15 years. I started with PHP, moved through Laravel and the rise of the modern JavaScript stack, and went on to native Android (Kotlin + Jetpack Compose), native iOS (SwiftUI), React Native and Flutter.',
-    'Today I work as an engineer who directs AI coding agents like Claude Code, Codex and Cursor. I write the specs, project rules (CLAUDE.md / AGENTS.md) and task plans, let agents do the heavy lifting, and review every change with the judgment that 15 years of shipping and debugging production systems gives you.',
-    'That experience keeps AI-built software production-grade. Security comes by default: AES-256-GCM encryption at rest, Argon2id, rotating refresh tokens, RBAC and audit trails. I run what I build with Docker on Linux, Cloudflare at the edge, CI/CD deploys and n8n automations.',
+    'I have spent 18 years building and running software, from web and mobile applications to Linux servers and automated releases.',
+    'I built and run LMS, a learning platform used by 12,000+ university users. I use GPT, Claude and Gemini with Cursor, OpenCode and OpenRouter, review and test AI-assisted changes, and build n8n workflows for recurring tasks.',
+    'I work with React, TypeScript, Node.js, PHP, PostgreSQL and MySQL, plus React Native and Flutter for mobile apps. I manage Linux servers, deploy with Docker, configure nginx and automate releases with GitHub Actions.',
   ],
-  location: 'Philippines', // TODO: confirm
-  email: 'apelayo0608@gmail.com', // TODO: confirm public contact email
-  resumeUrl: '', // TODO: add a link to your resume PDF
+  location: 'Philippines',
+  email: 'apelayo0608@gmail.com',
+  resumeUrl: '',
   avatarUrl: '',
   socials: [
     { label: 'GitHub', url: 'https://github.com/apelayo0608' },
@@ -72,41 +72,8 @@ export const skills: { name: string; category: string; proficiency: number }[] =
   { name: 'TOTP / MFA', category: 'Security', proficiency: 3 },
 ];
 
-// A career timeline told as eras, from hand-coded PHP to agent-led development.
-// TODO: swap in real company names and exact years where you want them shown.
-export const experience = [
-  {
-    role: 'AI-Augmented Full-Stack Engineer',
-    company: 'FIT Academy & independent projects',
-    start: '2024',
-    end: 'Present',
-    bullets: [
-      'Directs AI coding agents (Claude Code, Codex, Cursor) with specs, project rules and task logs, and reviews and hardens every change.',
-      'Shipped SparkLMS, the Monitoring Portal rewrite and Universe AI for FIT Academy, plus Secure Saver, Bills Tracker and ScreenCraft Studio.',
-      'Built AI into the products themselves: vision-LLM tutorial scripting, auto click-highlighting and n8n automations.',
-      'Open-sourced Fullstack Orchestrator, a multi-agent skill where one model plans, another codes and a rival vendor reviews read-only.',
-    ],
-  },
-  {
-    role: 'Full-Stack & Mobile Developer',
-    company: 'Client & product work',
-    start: '2016',
-    end: '2024',
-    bullets: [
-      'Built native Android apps (Kotlin + Jetpack Compose), native iOS apps (SwiftUI) and cross-platform apps with React Native and Flutter.',
-      'Built React front ends on Laravel and Node APIs, and moved deployments to Docker on Linux with Cloudflare at the edge.',
-    ],
-  },
-  {
-    role: 'Web Developer',
-    company: 'Early career',
-    start: '2010',
-    end: '2016',
-    bullets: [
-      'Learned the craft by hand: PHP, MySQL, JavaScript and Linux servers. That foundation is how I review AI-written code today.',
-    ],
-  },
-];
+// Employment history is intentionally not published on the site.
+export const experience: { role: string; company: string; start: string; end: string; bullets: string[] }[] = [];
 
 export const projects: ProjectContent[] = [
   {
@@ -208,17 +175,17 @@ export const projects: ProjectContent[] = [
   },
   {
     slug: 'sparklms',
-    title: 'SparkLMS',
-    tagline: 'An e-learning platform for FIT Academy partner schools',
+    title: 'LMS',
+    tagline: 'Enrolment, course management and progress tracking for universities across the Philippines.',
     category: 'EdTech',
-    problem: 'Partner schools needed one place to run courses, enroll sections and track learner progress across many clients.',
+    problem: 'Universities needed one place to run courses, enrol sections and track learner progress for more than 12,000 users.',
     description:
-      'SparkLMS is the learning management system behind FIT Academy\'s client programs. It covers course delivery, sections and enrollment, activity logging and client-retention operations, with automated database backups to Google Drive.',
+      'LMS is a learning management platform used by 12,000+ university users across the Philippines. It covers course delivery, sections and enrolment, activity logging and retention operations, with automated database backups to Google Drive.',
     highlights: [
-      'Multi-client course and section management with enrollment workflows',
+      'Multi-university course and section management with enrolment workflows',
       'Learner progress tracking and activity logs',
       'OTP-based login and account activation emails',
-      'Client and section retention operations, including low-population request handling',
+      'Section retention operations, including low-population request handling',
       'Automated MySQL backups to Google Drive',
     ],
     techStack: ['React', 'Vite', 'JavaScript', 'PHP', 'MySQL', 'Python', 'Google Drive API'],
@@ -237,7 +204,7 @@ export const projects: ProjectContent[] = [
     category: 'Enterprise',
     problem: 'A legacy PHP monolith managed contracts, approvals and billing. It used MD5 passwords and had no MFA and an unnormalized schema.',
     description:
-      'A full rewrite of FIT Academy\'s monitoring system as a React 18 SPA and a clean-architecture PHP 8 REST API. It covers customers, contracts, implementations, approvals, billing, collections and reports, on a redesigned normalized MySQL schema with a legacy-data migration.',
+      'A full rewrite of a legacy monitoring system as a React 18 SPA and a clean-architecture PHP 8 REST API. It covers customers, contracts, implementations, approvals, billing, collections and reports, on a redesigned normalized MySQL schema with a legacy-data migration.',
     highlights: [
       'Clean architecture (Controller → Service → Repository) with a custom router and DI container',
       'JWT with a refresh-on-401 queue, plus TOTP or email-OTP multi-factor authentication',

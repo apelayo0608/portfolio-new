@@ -13,11 +13,17 @@ function ScrollToTop() {
     const meta = pageMetadata(pathname);
     document.title = meta.title;
     const values: Record<string, string> = {
-      description: meta.description, robots: meta.found ? 'index,follow' : 'noindex,follow',
-      'og:title': meta.title, 'og:description': meta.description, 'og:url': meta.url,
-      'og:image': meta.image, 'og:image:alt': meta.imageAlt,
-      'twitter:title': meta.title, 'twitter:description': meta.description,
-      'twitter:image': meta.image, 'twitter:image:alt': meta.imageAlt,
+      description: meta.description,
+      robots: meta.found ? 'index,follow' : 'noindex,follow',
+      'og:title': meta.title,
+      'og:description': meta.description,
+      'og:url': meta.url,
+      'og:image': meta.image,
+      'og:image:alt': meta.imageAlt,
+      'twitter:title': meta.title,
+      'twitter:description': meta.description,
+      'twitter:image': meta.image,
+      'twitter:image:alt': meta.imageAlt,
     };
     for (const [name, content] of Object.entries(values)) {
       document.querySelector(`meta[name="${name}"], meta[property="${name}"]`)?.setAttribute('content', content);
@@ -31,22 +37,22 @@ function ScrollToTop() {
 
 export function App() {
   return (
-    <div className="relative min-h-screen overflow-x-clip">
-      <div className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[900px]" aria-hidden />
-      <div
-        className="pointer-events-none absolute left-1/2 top-[-300px] h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-indigo-500/20 blur-[120px] dark:bg-indigo-600/20"
-        aria-hidden
-      />
+    <>
       <ScrollToTop />
-      <Navbar />
-      <main className="relative">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects/:slug" element={<ProjectDetail />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <Footer />
-    </div>
+      <div className="site">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main" tabIndex={-1}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </>
   );
 }

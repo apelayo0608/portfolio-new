@@ -162,7 +162,7 @@ function BrowserFrame({ project, children }: { project: ProjectContent; children
             fontFamily: mono,
           }}
         >
-          🔒 {project.slug}.app
+          🔒 {project.slug === 'sparklms' ? 'lms' : project.slug}.app
         </div>
       </div>
       <div style={{ position: 'relative', height: 754 }}>{children}</div>
@@ -270,7 +270,7 @@ function TechOutro({ project }: { project: ProjectContent }) {
         <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', transform: `scale(${0.9 + 0.1 * pop})`, opacity: pop }}>
           <Logo project={project} size={110} />
           <div style={{ fontSize: 88, fontWeight: 800, color: '#fff', marginTop: 34, letterSpacing: -2 }}>{project.title}</div>
-          <div style={{ fontSize: 30, color: C.muted, marginTop: 16 }}>Designed & built by Adrian Pelayo · 15+ yrs · AI-augmented engineering</div>
+          <div style={{ fontSize: 30, color: C.muted, marginTop: 16 }}>Designed & built by Adrian Pelayo · 18 years · web, mobile &amp; automation</div>
           <div style={{ fontFamily: mono, fontSize: 24, color: project.accent, marginTop: 20 }}>github.com/apelayo0608</div>
         </AbsoluteFill>
       )}

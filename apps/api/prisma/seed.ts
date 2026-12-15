@@ -24,7 +24,9 @@ async function main() {
     await tx.skill.createMany({ data: skills.map((s, i) => ({ ...s, sortOrder: i })) });
 
     await tx.experience.deleteMany();
-    await tx.experience.createMany({ data: experience.map((e, i) => ({ ...e, sortOrder: i })) });
+    if (experience.length > 0) {
+      await tx.experience.createMany({ data: experience.map((e, i) => ({ ...e, sortOrder: i })) });
+    }
   });
   console.log(`Seeded ${projects.length} projects, ${skills.length} skills.`);
 }

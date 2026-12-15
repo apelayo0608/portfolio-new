@@ -16,7 +16,7 @@ function Catalog({ accent }: { accent: string }) {
   const frame = useCurrentFrame();
   return (
     <>
-      <Shell accent={accent} appName="SparkLMS" nav={nav} active={0} title="My courses">
+      <Shell accent={accent} appName="LMS" nav={nav} active={0} title="My courses">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18 }}>
           {courses.map((c, i) => (
             <Card key={c.name} style={{ ...slideUp(frame, 10 + i * 6), padding: 0, overflow: 'hidden' }}>
@@ -44,7 +44,7 @@ function Lesson({ accent }: { accent: string }) {
   const play = interpolate(frame, [10, 115], [35, 100], clamp);
   return (
     <>
-      <Shell accent={accent} appName="SparkLMS" nav={nav} active={0} title="Web Development Fundamentals">
+      <Shell accent={accent} appName="LMS" nav={nav} active={0} title="Web Development Fundamentals">
         <div style={{ display: 'flex', gap: 20 }}>
           <div style={{ flex: 1.6 }}>
             <div style={{ height: 380, borderRadius: 14, background: `linear-gradient(135deg, #1e1b4b, ${accent}55)`, position: 'relative', display: 'grid', placeItems: 'center' }}>
@@ -112,7 +112,7 @@ function Progress({ accent }: { accent: string }) {
   const weeks = [32, 45, 51, 60, 58, 72, 80, 86];
   const g = interpolate(frame, [20, 70], [0, 1], clamp);
   return (
-    <Shell accent={accent} appName="SparkLMS" nav={nav} active={3} title="Learner progress">
+    <Shell accent={accent} appName="LMS" nav={nav} active={3} title="Learner progress">
       <div style={{ display: 'flex', gap: 16, marginBottom: 18 }}>
         <Card style={{ flex: 1 }}>
           <div style={{ fontSize: 15, color: C.muted }}>Active learners</div>
