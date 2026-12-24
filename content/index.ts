@@ -78,12 +78,12 @@ export const experience: { role: string; company: string; start: string; end: st
 export const projects: ProjectContent[] = [
   {
     slug: 'greenwoods',
-    title: 'Greenwoods HOA',
+    title: "Homeowner's Association Management System",
     tagline: 'Subdivision management with resident, admin and gate portals plus built-in AI',
     category: 'Enterprise',
     problem: 'An HOA needs one place to manage residents, lots, dues, visitor access and community requests while keeping household information private.',
     description:
-      'Greenwoods HOA brings a public community website and role-based portals together for Greenwoods in Dasmariñas, Cavite. Residents can view their lots and dues, register visitors, book amenities and submit requests. Administrators manage community operations, while built-in AI answers public questions, helps residents with their own information and lets officers query operational data.',
+      'Brings a public community website and role-based portals together for the Greenwoods subdivision in Dasmariñas, Cavite. Residents can view their lots and dues, register visitors, book amenities and submit requests. Administrators manage community operations, while built-in AI answers public questions, helps residents with their own information and lets officers query operational data.',
     highlights: [
       'Public community website with announcements, projects, amenities and an AI information assistant',
       'Resident portal for lot and household information, dues, documents and support requests',
@@ -272,22 +272,22 @@ export const projects: ProjectContent[] = [
   },
   {
     slug: 'petops',
-    title: 'PetOps',
+    title: 'Pet Grooming Booking System',
     tagline: 'AI-powered operations platform for pet grooming businesses',
     category: 'AI',
     problem: 'Grooming shops juggle bookings, grooming status, billing and customer messages across paper, chat apps and spreadsheets.',
     description:
-      'PetOps is a multi-tenant SaaS that runs a pet grooming business end to end: customers and pets, staff schedules, overlap-proof appointments, a grooming board, billing with PH VAT, a customer booking portal, multi-channel messaging and automations. PetOps AI answers questions from live data with tables and charts, and proposes bookings, moves and reminders that run only after you confirm.',
+      'A multi-tenant SaaS that runs a pet grooming business end to end: customers and pets, staff schedules, overlap-proof appointments, a grooming board, billing with PH VAT, a customer booking portal, multi-channel messaging and automations. The AI assistant answers questions from live data with tables and charts, and proposes bookings, moves and reminders that run only after you confirm.',
     highlights: [
       'Shared-schema multi-tenancy with PostgreSQL row-level security and IDOR tests in CI',
       'Overlap-proof booking via database exclusion constraints, optimistic concurrency and idempotency keys',
-      'PetOps AI calls the same use cases as the API under the user\'s permissions; consequential actions need confirmation',
+      'The AI assistant calls the same use cases as the API under the user\'s permissions; consequential actions need confirmation',
       'Messaging over Email, Telegram and WhatsApp Cloud API through a transactional outbox and BullMQ',
       'Runs on Claude or any OpenAI-compatible model (OpenRouter, Ollama, …), plus n8n webhooks and API keys',
       'Clean Architecture modular monolith, enforced by lint boundaries and architecture tests',
     ],
     techStack: ['React', 'Vite', 'TypeScript', 'TanStack Query', 'Zustand', 'Tailwind', 'Express', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Claude API', 'Docker'],
-    architecture: ['React staff app + customer booking portal', 'Express API · PetOps AI tools · Worker (outbox → BullMQ)', 'PostgreSQL (RLS) · Redis'],
+    architecture: ['React staff app + customer booking portal', 'Express API · AI assistant tools · Worker (outbox → BullMQ)', 'PostgreSQL (RLS) · Redis'],
     repoUrl: 'https://github.com/apelayo0608/pet-grooming',
     liveUrl: 'https://petops.adrianpelayo.com',
     walkthroughUrl: '/videos/petops-walkthrough.mp4',

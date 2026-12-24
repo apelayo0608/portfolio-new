@@ -1,17 +1,24 @@
+import { profile as contentProfile } from '../../../../content/index';
 import type { Profile } from '../api/types';
+import { homeIntro } from '../content/home';
+import { ExternalLink } from '../shared/ui/ExternalLink';
 
 export function Hero({ profile }: { profile?: Profile }) {
+  const yearsExperience = profile?.yearsExperience ?? contentProfile.yearsExperience;
+  const location = profile?.location ?? contentProfile.location;
+  const socials = profile?.socials ?? contentProfile.socials;
+
   return (
     <section className="intro" aria-labelledby="intro-title">
-      <h1 id="intro-title">
-        Senior Software Developer
-        <br />
-        <span>Web, mobile &amp; automation.</span>
-      </h1>
-      <p>
-        I’ve spent {profile?.yearsExperience ?? 18} years building and running software. I built and run LMS, a learning platform for 12,000+
-        university users.
-      </p>
+      <h1 id="intro-title">{homeIntro.heading}</h1>
+      <p className="intro-summary">{homeIntro.summary({ yearsExperience, location })}</p>
+      <div className="intro-links">
+        {socials.map((social) => (
+          <ExternalLink key={social.label} href={social.url}>
+            {social.label}
+          </ExternalLink>
+        ))}
+      </div>
     </section>
   );
 }

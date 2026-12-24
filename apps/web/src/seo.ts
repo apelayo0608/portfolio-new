@@ -21,6 +21,6 @@ export function pageMetadata(pathname: string) {
       : 'Adrian Pelayo, Senior Software Developer building web, mobile and automation. 18 years of experience, including LMS for 12,000+ university users.',
     url: `${siteUrl}${path === '/' ? '/' : path}`,
     image: `${siteUrl}${imagePath}`,
-    imageAlt: project ? `${project.title} preview` : 'PetOps booking site by Adrian Pelayo',
+    imageAlt: project ? `${project.title} preview` : 'Paws & Suds Grooming booking site by Adrian Pelayo',
   };
 }
