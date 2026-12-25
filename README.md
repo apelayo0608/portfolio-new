@@ -47,12 +47,13 @@ nginx redirects `www.adrianpelayo.com` to `https://adrianpelayo.com` and sends C
 The repository's Pages workflow builds the static portfolio on each push to
 `main`. It uses the content snapshot and the public assets in this repository
 only; no API, database, or server secrets are needed. The site's Pages address
-is https://apelayo0608.github.io/portfolio-new/. The existing Docker build and
-canonical production URLs remain unchanged.
+is https://adrianpelayo.com/ when the custom domain is configured. The GitHub
+Pages workflow reads the site's base path automatically, and the existing Docker
+build and canonical production URLs remain unchanged.
 
 To test the Pages build locally: `npm ci -w apps/web --include-workspace-root=false`,
 then `npm run build:pages -w apps/web`. Serve `apps/web/dist` at the
-`/portfolio-new/` path. The workflow publishes only that directory.
+`/portfolio-new/` path. For a custom domain, use `PAGES_BASE_PATH='' npm run build:pages -w apps/web` and serve at the root. The workflow publishes only that directory.
 
 ## Local development
 

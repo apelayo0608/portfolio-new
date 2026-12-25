@@ -24,8 +24,11 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci -w apps/web --include-workspace-root=false
-      - run: npm run build:pages -w apps/web
       - uses: actions/configure-pages@v5
+        id: pages
+      - run: npm run build:pages -w apps/web
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/dist
