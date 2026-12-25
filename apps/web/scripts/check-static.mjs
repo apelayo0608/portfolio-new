@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { access, readdir, readFile } from 'node:fs/promises';
-import { paths, pageMetadata } from '../dist-server/entry-server.js';
+import { paths, pageMetadata, basePath } from '../dist-server/entry-server.js';
 
 const forbidden = ['SparkLMS', '15+ years', '15 years', 'FIT Academy', 'class="dark"', 'PetOps', 'Greenwoods HOA', 'Email Adrian'];
 const decode = (html) =>
@@ -20,7 +20,7 @@ for (const path of paths) {
     assert(html.includes(`"${tag}"`), `Missing ${tag}: ${path}`);
   }
   const head = html.slice(0, html.indexOf('</head>'));
-  const themeScriptAt = head.indexOf('<script src="/theme.js"></script>');
+  const themeScriptAt = head.indexOf(`<script src="${basePath}theme.js"></script>`);
   assert(themeScriptAt !== -1, `Missing /theme.js in head: ${path}`);
   const stylesheetAt = head.indexOf('<link rel="stylesheet"');
   assert(stylesheetAt === -1 || themeScriptAt < stylesheetAt, `theme.js must load before styles: ${path}`);
@@ -117,7 +117,7 @@ for (const tag of imgTags) {
   assert(/\balt="[^"]+"/.test(tag), `Image is missing alt text: ${tag}`);
   assert(/\bwidth="\d+"/.test(tag) && /\bheight="\d+"/.test(tag), `Image is missing width and height: ${tag}`);
 }
-const leadImage = imgTags.find((tag) => tag.includes('src="/work/sparklms.jpg"'));
+const leadImage = imgTags.find((tag) => tag.includes(`src="${basePath}work/sparklms.jpg"`));
 assert(leadImage, 'Home is missing the lead LMS image');
 assert(!leadImage.includes('loading="lazy"'), 'The lead image must not be lazy-loaded');
 for (const tag of imgTags.filter((tag) => tag !== leadImage)) {
@@ -125,9 +125,9 @@ for (const tag of imgTags.filter((tag) => tag !== leadImage)) {
 }
 
 for (const path of paths.filter((p) => p !== '/')) {
-  assert(home.includes(`href="${path}"`), `Home does not link to ${path}`);
+  assert(home.includes(`href="${basePath}${path.slice(1)}"`), `Home does not link to ${path}`);
   const slug = path.replace('/projects/', '');
-  assert(home.includes(`src="/work/${slug}.jpg"`), `Home is missing work image /work/${slug}.jpg`);
+  assert(home.includes(`src="${basePath}work/${slug}.jpg"`), `Home is missing work image /work/${slug}.jpg`);
   await access(`dist/work/${slug}.jpg`);
 }
 

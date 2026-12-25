@@ -42,6 +42,18 @@ The web build prerenders the homepage and every project from `content/index.ts`,
 
 nginx redirects `www.adrianpelayo.com` to `https://adrianpelayo.com` and sends CSP, Permissions-Policy and the existing security headers on pages and assets. The TLS proxy must preserve the original Host and set `X-Forwarded-Proto: https` for HTTPS requests to enable the one-year HSTS header. HSTS deliberately applies only to this host. Keep the existing HTTP-to-HTTPS redirect at the edge. If Cloudflare injects scripts (for example Rocket Loader or Web Analytics), disable injection or explicitly allow the necessary script and connection origins in the CSP.
 
+## GitHub Pages
+
+The repository's Pages workflow builds the static portfolio on each push to
+`main`. It uses the content snapshot and the public assets in this repository
+only; no API, database, or server secrets are needed. The site's Pages address
+is https://apelayo0608.github.io/portfolio-new/. The existing Docker build and
+canonical production URLs remain unchanged.
+
+To test the Pages build locally: `npm ci -w apps/web --include-workspace-root=false`,
+then `npm run build:pages -w apps/web`. Serve `apps/web/dist` at the
+`/portfolio-new/` path. The workflow publishes only that directory.
+
 ## Local development
 
 Requires Node 22+ and Docker (for Postgres).

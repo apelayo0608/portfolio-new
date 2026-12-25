@@ -1,11 +1,13 @@
 import { Link, useParams } from 'react-router-dom';
 import { useProject } from '../api/queries';
+import { publicContent } from '../api/query-client';
 import { NotFound } from './NotFound';
 
 export function ProjectDetail() {
   const { slug = '' } = useParams();
   const { data: p, isLoading, isError, error } = useProject(slug);
 
+  if (import.meta.env.MODE === 'pages' && !publicContent.projects.some((project) => project.slug === slug)) return <NotFound />;
   if (isError && (error as { response?: { status?: number } }).response?.status === 404) return <NotFound />;
 
   return (

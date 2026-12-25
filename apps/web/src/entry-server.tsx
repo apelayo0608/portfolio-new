@@ -7,6 +7,7 @@ import { App } from './App';
 import { createQueryClient } from './api/query-client';
 export { pageMetadata, siteUrl } from './seo';
 
+export const basePath = import.meta.env.BASE_URL;
 export const paths = ['/', ...projects.map((p) => `/projects/${p.slug}`)];
 
 export function render(path: string) {
@@ -14,7 +15,7 @@ export function render(path: string) {
   const html = renderToString(
     <QueryClientProvider client={client}>
       <MotionConfig reducedMotion="user">
-        <StaticRouter location={path}><App /></StaticRouter>
+        <StaticRouter basename={basePath} location={basePath + path.slice(1)}><App /></StaticRouter>
       </MotionConfig>
     </QueryClientProvider>,
   );
