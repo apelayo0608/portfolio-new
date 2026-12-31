@@ -30,7 +30,7 @@ const WORK_IMAGE_WIDTH = 1200;
 const WORK_IMAGE_HEIGHT = 674;
 
 const workImage = (slug: string, alt: string): HomeImage => ({
-  src: `/work/${slug}.jpg`,
+  src: `${import.meta.env.BASE_URL}work/${slug}.jpg`,
   width: WORK_IMAGE_WIDTH,
   height: WORK_IMAGE_HEIGHT,
   alt,
@@ -72,7 +72,7 @@ export const featuredProjectsCopy: HomeLinkedProjectCopy[] = [
     slug: 'petops',
     line: 'Runs a pet grooming business end to end, from bookings and billing to customer messages and an AI assistant.',
     image: {
-      src: '/work/petops.jpg',
+      src: `${import.meta.env.BASE_URL}work/petops.jpg`,
       width: 1280,
       height: 684,
       alt: 'Booking page for Paws & Suds Grooming with a Full Groom service card and an Ask our assistant button',
@@ -84,7 +84,7 @@ export const featuredProjectsCopy: HomeLinkedProjectCopy[] = [
     slug: 'greenwoods',
     line: 'A community website plus resident, admin and gate portals for an HOA, with dues, visitor passes and an AI assistant.',
     image: {
-      src: '/work/greenwoods.jpg',
+      src: `${import.meta.env.BASE_URL}work/greenwoods.jpg`,
       width: 1600,
       height: 820,
       alt: 'Greenwoods community website with the Ask the HOA assistant answering a question about clubhouse hours',
