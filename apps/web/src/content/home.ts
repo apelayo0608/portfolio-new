@@ -92,6 +92,16 @@ export const featuredProjectsCopy: HomeLinkedProjectCopy[] = [
     stack: ['Next.js', 'Express', 'PostgreSQL'],
     cta: 'Read the case study',
   },
+  {
+    slug: 'nz-company-website',
+    line: 'A consulting firm’s website with a built-in CMS, so its team can edit pages, photos and search settings themselves.',
+    image: workImage(
+      'nz-company-website',
+      'Visual page editor with a list of blocks and a mountain photo placed on a sample consulting website',
+    ),
+    stack: ['React', 'Express', 'PostgreSQL', 'Docker', 'nginx', 'Cloudflare'],
+    cta: 'Read the case study',
+  },
 ];
 
 export const listProjectsCopy: HomeProjectCopy[] = [

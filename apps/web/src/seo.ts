@@ -2,7 +2,7 @@ import { projects } from '../../../content/index';
 
 export const siteUrl = 'https://adrianpelayo.com';
 
-const workImages = new Set(['petops', 'greenwoods']);
+const workImages = new Set(['petops', 'greenwoods', 'nz-company-website']);
 
 export function pageMetadata(pathname: string) {
   const path = pathname.replace(/\/$/, '') || '/';
