@@ -63,6 +63,7 @@ for (const text of [
   'Pet Grooming Booking System',
   "Homeowner's Association Management System",
   'A community website plus resident, admin and gate portals for an HOA, with dues, visitor passes and an AI assistant.',
+  'New Zealand Company Website with Built-in CMS',
   'Technical expertise',
   'Back end and data',
   'Servers and releases',
@@ -112,7 +113,7 @@ assert(
 );
 
 const imgTags = homeRaw.match(/<img\b[^>]*>/g) ?? [];
-assert.equal(imgTags.length, 9, 'Home should show one image for each of the nine projects');
+assert.equal(imgTags.length, 10, 'Home should show one image for each of the ten projects');
 for (const tag of imgTags) {
   assert(/\balt="[^"]+"/.test(tag), `Image is missing alt text: ${tag}`);
   assert(/\bwidth="\d+"/.test(tag) && /\bheight="\d+"/.test(tag), `Image is missing width and height: ${tag}`);
